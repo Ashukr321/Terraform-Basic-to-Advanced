@@ -1,0 +1,36 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Accent: Terraform purple. Dark mode uses a lighter tint so links keep enough contrast. */
+  --accent: #7b42bc;
+  color-scheme: light;
+}
+
+.dark {
+  --accent: #b48ce8;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+  --font-sans:
+    var(--font-geist-sans), "Nirmala UI", "Noto Sans Devanagari", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+}
+
+/* cmdk: highlight the selected search result */
+[cmdk-item][data-selected="true"] {
+  @apply bg-neutral-100 dark:bg-neutral-800;
+}
